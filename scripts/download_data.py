@@ -7,7 +7,6 @@ Data is saved to data/raw/ and gitignored.
 """
 
 import hashlib
-import os
 import sys
 from pathlib import Path
 
@@ -20,7 +19,7 @@ RAW_DIR = Path("data/raw")
 # If the file already exists and the hash matches, we skip the download.
 # The hash is of the raw CSV bytes as written by this script.
 # NOTE: computed on first run; update if ucimlrepo changes its data version.
-EXPECTED_SHA256 = None  # set to None to always accept; set string to enforce
+EXPECTED_SHA256 = "0ee4c49545f267b7817954b90f7f81dd2cca20c352a2ff547ff859d2ad6a4aa6"
 
 
 def sha256_of_file(path: Path) -> str:
@@ -42,7 +41,12 @@ def download_via_ucimlrepo() -> tuple[pd.DataFrame, pd.DataFrame]:
     dataset = fetch_ucirepo(id=296)
     X = dataset.data.features
     y = dataset.data.targets
-    df = pd.concat([X, y], axis=1)
+    # ucimlrepo splits identifier columns (encounter_id, patient_nbr) into
+    # dataset.data.ids — we must include them so GroupShuffleSplit can use
+    # patient_nbr to prevent patient-level data leakage across splits.
+    ids = dataset.data.ids if hasattr(dataset.data, "ids") and dataset.data.ids is not None else None
+    parts = [ids, X, y] if ids is not None else [X, y]
+    df = pd.concat(parts, axis=1)
 
     # The IDs_mapping is not part of the ucimlrepo API; write a minimal one
     # covering the discharge disposition codes we need to filter.
