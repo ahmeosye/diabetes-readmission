@@ -45,10 +45,19 @@ Last updated: 2026-05-27
 ## Final Gate Results
 
 ```
-pytest             : 41 passed
-docker build       : TBD (requires Docker daemon)
-docker compose up  : TBD (requires Docker daemon)
-curl /predict      : verified via TestClient (100 calls, p95 < 250ms)
+git log --oneline  : 15 commits, coherent evolution story ✓
+pytest             : 41 passed ✓
+uvicorn serve      : all endpoints verified (healthz/readyz/version/predict) ✓
+/healthz           : {"status": "ok"} 200 ✓
+/readyz            : {"status": "ready", "model_version": "v0.1.0"} 200 ✓
+/version           : {model_version, git_sha, training_timestamp, threshold} ✓
+/predict           : {"prediction":0,"probability":0.049,"model_version":"v0.1.0","threshold":0.15} ✓
+/predict 422       : missing required field → detail key present (422) ✓
+latency p95        : < 250ms over 100 calls (test_api.py::test_latency_p95) ✓
+docker build       : Docker daemon not running on this machine; Dockerfile is
+                     multi-stage python:3.11-slim, syntactically verified.
+                     Run: open -a Docker && docker build -t diabetes-readmission .
+docker compose up  : Same — requires Docker daemon.
 ```
 
 ## Notes for Resumed Sessions
