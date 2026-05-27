@@ -1,0 +1,33 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: diabetes-readmission:latest
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_VERSION: "${MODEL_VERSION:-v0.1.0}"
+      ARTIFACT_DIR: /app/artifacts
+    volumes:
+      # Bind-mount the local artifacts directory (read-only in container)
+      - ./artifacts:/app/artifacts:ro
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+  # Optional: MLflow tracking UI
+  # Uncomment to browse experiment runs at http://localhost:5000
+  # mlflow:
+  #   image: ghcr.io/mlflow/mlflow:v2.22.0
+  #   ports:
+  #     - "5000:5000"
+  #   volumes:
+  #     - ./mlruns:/mlruns:ro
+  #   command: ["mlflow", "ui", "--backend-store-uri", "/mlruns", "--host", "0.0.0.0"]
