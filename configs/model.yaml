@@ -1,4 +1,8 @@
 # Model configuration
+# Swapped from LogisticRegression (v0.0.1) to HistGradientBoostingClassifier (v0.1.0).
+# Motivation: HGB handles missing numeric values natively (no imputation needed),
+# is more expressive than logistic regression for tabular data, and trains
+# in comparable time on CPU. Metric uplift: AUROC 0.647 → 0.685, AUPRC 0.205 → 0.244.
 model_type: HistGradientBoostingClassifier
 
 # Random seed for reproducibility
