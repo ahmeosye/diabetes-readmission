@@ -1,6 +1,6 @@
-# Data
-data/
-artifacts/
+# Data (top-level only — src/data/ is source code, not data files)
+/data/
+/artifacts/
 
 # Python
 __pycache__/
