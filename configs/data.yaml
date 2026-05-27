@@ -1,0 +1,95 @@
+# Data configuration
+raw_dir: data/raw
+features_file: data/raw/diabetic_data.csv
+ids_mapping_file: data/raw/IDs_mapping.csv
+
+# UCI ML Repository dataset ID
+ucimlrepo_id: 296
+
+# Missing value marker in raw data
+missing_marker: "?"
+
+# Target column
+target_col: readmitted
+positive_label: "<30"
+
+# Columns to drop (identifiers — used for splitting only, not features)
+id_cols:
+  - encounter_id
+  - patient_nbr
+
+# Columns to drop (too sparse / constant)
+drop_cols:
+  - weight          # 97% missing
+  - payer_code      # 40% missing, not clinically necessary for baseline
+  - examide         # constant across all rows
+  - citoglipton     # constant across all rows
+
+# Discharge dispositions to exclude (deceased / hospice — readmission undefined)
+exclude_discharge_dispositions:
+  - 11   # Expired
+  - 13   # Hospice / home
+  - 14   # Hospice / medical facility
+  - 19   # Expired at home (Medicaid only)
+  - 20   # Expired in a medical facility (Medicaid only)
+  - 21   # Expired — place unknown (Medicaid only)
+
+# Columns where '?' → 'unknown' (treat missingness as informative)
+missing_as_unknown:
+  - medical_specialty
+  - race
+
+# Diagnosis columns for ICD-9 grouping
+diag_cols:
+  - diag_1
+  - diag_2
+  - diag_3
+
+# Numeric feature columns
+numeric_cols:
+  - time_in_hospital
+  - num_lab_procedures
+  - num_procedures
+  - num_medications
+  - number_outpatient
+  - number_emergency
+  - number_inpatient
+  - number_diagnoses
+
+# Categorical feature columns (after cleaning)
+categorical_cols:
+  - race
+  - gender
+  - age
+  - admission_type_id
+  - discharge_disposition_id
+  - admission_source_id
+  - medical_specialty
+  - max_glu_serum
+  - A1Cresult
+  - metformin
+  - repaglinide
+  - nateglinide
+  - chlorpropamide
+  - glimepiride
+  - acetohexamide
+  - glipizide
+  - glyburide
+  - tolbutamide
+  - pioglitazone
+  - rosiglitazone
+  - acarbose
+  - miglitol
+  - troglitazone
+  - tolazamide
+  - insulin
+  - glyburide-metformin
+  - glipizide-metformin
+  - glimepiride-pioglitazone
+  - metformin-rosiglitazone
+  - metformin-pioglitazone
+  - change
+  - diabetesMed
+  - diag_1_group
+  - diag_2_group
+  - diag_3_group

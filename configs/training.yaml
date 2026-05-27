@@ -1,0 +1,31 @@
+# Training configuration
+data_config: configs/data.yaml
+model_config: configs/model.yaml
+
+# Train/val/test split sizes (must sum to 1.0)
+# GroupShuffleSplit on patient_nbr: same patient never spans train/test
+train_size: 0.70
+val_size: 0.15
+test_size: 0.15
+
+# Artifact output directory
+artifact_dir: artifacts
+
+# MLflow tracking URI (local file backend)
+mlflow_tracking_uri: ./mlruns
+mlflow_experiment_name: diabetes-readmission
+
+# Evaluation metrics to compute
+eval_metrics:
+  - roc_auc
+  - average_precision  # AUPRC — more informative than ROC-AUC for imbalanced datasets
+  - brier_score
+
+# Sensitive features for sliced evaluation
+slice_cols:
+  - race
+  - gender
+  - age
+
+# Whether to log artifact to MLflow in addition to local registry
+log_artifact_to_mlflow: true
