@@ -174,4 +174,7 @@ def train(training_config_path: str = "configs/training.yaml") -> dict:
         "model_cfg": model_cfg,
         "data_cfg": data_cfg,
         "threshold": threshold,
+        "n_train": len(X_train),
+        "n_val": len(X_val),
+        "n_test": len(X_test),
     }
