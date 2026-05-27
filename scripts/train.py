@@ -37,6 +37,7 @@ def main() -> None:
         model_cfg=result["model_cfg"],
         train_cfg=result["train_cfg"],
         artifact_dir=result["train_cfg"]["artifact_dir"],
+        drop_cols=result["data_cfg"].get("drop_cols", []),
     )
 
     # MLflow tracking
